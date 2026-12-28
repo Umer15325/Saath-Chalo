@@ -1,0 +1,6 @@
+{
+  "name": "Saath Chalo",
+  "description": "Mobile-first event companion app for NED University students (Karachi) to find company for campus events, powered by Next.js and Supabase RLS.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

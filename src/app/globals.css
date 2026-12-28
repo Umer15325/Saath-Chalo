@@ -1,0 +1,123 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme inline {
+  --font-display: var(--font-bricolage), "Bricolage Grotesque", system-ui, sans-serif;
+  --font-sans: var(--font-jakarta), "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), "JetBrains Mono", ui-monospace, monospace;
+
+  --color-canvas: var(--sc-canvas);
+  --color-surface: var(--sc-surface);
+  --color-surface-muted: var(--sc-surface-muted);
+  --color-border: var(--sc-border);
+  --color-ink: var(--sc-ink);
+  --color-ink-muted: var(--sc-ink-muted);
+
+  --color-emerald: var(--sc-emerald);
+  --color-emerald-hover: var(--sc-emerald-hover);
+  --color-emerald-soft: var(--sc-emerald-soft);
+  --color-emerald-ink: var(--sc-emerald-ink);
+
+  --color-marigold: var(--sc-marigold);
+  --color-marigold-soft: var(--sc-marigold-soft);
+  --color-marigold-ink: var(--sc-marigold-ink);
+
+  --color-danger: var(--sc-danger);
+  --color-danger-soft: var(--sc-danger-soft);
+}
+
+:root {
+  --sc-canvas: #f7f8f6;
+  --sc-surface: #ffffff;
+  --sc-surface-muted: #eff2ee;
+  --sc-border: #e0e6e1;
+  --sc-ink: #13201b;
+  --sc-ink-muted: #52635c;
+
+  --sc-emerald: #0b6b4f;
+  --sc-emerald-hover: #08563f;
+  --sc-emerald-soft: #e6f2ed;
+  --sc-emerald-ink: #084d39;
+
+  --sc-marigold: #d98218;
+  --sc-marigold-soft: #fdf3e3;
+  --sc-marigold-ink: #8a4f0a;
+
+  --sc-danger: #c23b2b;
+  --sc-danger-soft: #fceceb;
+}
+
+.dark {
+  --sc-canvas: #0e1412;
+  --sc-surface: #16201c;
+  --sc-surface-muted: #1c2823;
+  --sc-border: #26352f;
+  --sc-ink: #ecf2ef;
+  --sc-ink-muted: #96aba2;
+
+  --sc-emerald: #27a87d;
+  --sc-emerald-hover: #31bd8e;
+  --sc-emerald-soft: #122c23;
+  --sc-emerald-ink: #72e0b9;
+
+  --sc-marigold: #f0a93e;
+  --sc-marigold-soft: #2a2214;
+  --sc-marigold-ink: #f8c673;
+
+  --sc-danger: #f06a5a;
+  --sc-danger-soft: #2e1917;
+}
+
+@layer base {
+  html {
+    background-color: var(--sc-canvas);
+    color: var(--sc-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: var(--sc-canvas);
+    color: var(--sc-ink);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  .dark body {
+    letter-spacing: 0.005em;
+  }
+
+  *:focus-visible {
+    outline: 2px solid var(--sc-emerald);
+    outline-offset: 2px;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Safe area padding for iOS/Android mobile bottom bar */
+.pb-safe {
+  padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+}
+
+/* Subtle ticket perforation divider */
+.ticket-perf-v {
+  border-right: 1px dashed var(--sc-border);
+}
+
+.ticket-perf-h {
+  border-bottom: 1px dashed var(--sc-border);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
